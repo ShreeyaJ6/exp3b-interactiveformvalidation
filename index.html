@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Form Validation</title>
+</head>
+<body>
+  <form onsubmit="return validate()">
+    <input type="text" id="name" placeholder="Name"><br>
+    <input type="text" id="email" placeholder="Email"><br>
+    <input type="number" id="age" placeholder="Age"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function validate() {
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let age = document.getElementById("age").value;
+      let pass = document.getElementById("password").value;
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if(name === "" || email === "" || age === "" || pass === "") {
+        alert("All fields are required!");
+        return false;
+      }
+      if(!email.match(emailPattern)) {
+        alert("Enter a valid email!");
+        return false;
+      }
+      if(age < 18) {
+        alert("You must be at least 18 years old!");
+        return false;
+      }
+      if(pass.length < 6) {
+        alert("Password must be at least 6 characters!");
+        return false;
+      }
+      alert("Form submitted successfully!");
+      return true;
+    }
+  </script>
+</body>
+</html>
